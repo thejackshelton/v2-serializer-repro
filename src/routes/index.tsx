@@ -1,25 +1,28 @@
-import { component$ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
+import { component$, useSerializer$ } from "@qwik.dev/core";
 
 export default component$(() => {
+  const transformManager = useSerializer$<any | null, { exists: boolean }>(
+    () => {
+      return {
+        serialize: (_manager: any | null) => {
+          if (_manager === null || _manager === undefined) {
+            return { exists: false };
+          }
+          return { exists: true };
+        },
+        deserialize: () => {
+          return null;
+        },
+        initial: { exists: false },
+      };
+    }
+  );
+
+  void transformManager.value;
+
   return (
-    <>
-      <h1>Hi 👋</h1>
-      <div>
-        Can't wait to see what you build with qwik!
-        <br />
-        Happy coding.
-      </div>
-    </>
+    <div>
+      <h1>Hello from Qwik!</h1>
+    </div>
   );
 });
-
-export const head: DocumentHead = {
-  title: "Welcome to Qwik",
-  meta: [
-    {
-      name: "description",
-      content: "Qwik site description",
-    },
-  ],
-};
